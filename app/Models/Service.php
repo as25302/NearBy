@@ -4,14 +4,9 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 
-class ServiceProvider extends Model
+class Service extends Model
 {
-    protected $fillable = ['user_id', 'business_id', 'name', 'phone', 'bio'];
-
-    public function user()
-    {
-        return $this->belongsTo(User::class);
-    }
+    protected $fillable = ['business_id', 'name', 'description', 'price', 'duration_minutes'];
 
     public function business()
     {
@@ -21,10 +16,5 @@ class ServiceProvider extends Model
     public function bookings()
     {
         return $this->hasMany(Booking::class);
-    }
-
-    public function reviews()
-    {
-        return $this->hasMany(Review::class);
     }
 }
