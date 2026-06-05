@@ -44,5 +44,24 @@ class User extends Authenticatable
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
         ];
-    }
+        }
+        public function business()
+{
+    return $this->hasOne(Business::class);
+}
+
+public function serviceProvider()
+{
+    return $this->hasOne(ServiceProvider::class);
+}
+
+public function bookings()
+{
+    return $this->hasMany(Booking::class, 'client_id');
+}
+
+public function reviews()
+{
+    return $this->hasMany(Review::class, 'client_id');
+}
 }
