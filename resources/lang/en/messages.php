@@ -29,4 +29,6 @@ return [
     'your_review' => 'Your Review',
     'rating' => 'Rating',
     'comment' => 'Comment',
+    'success' => 'Success',
+    'error' => 'Error'
 ];

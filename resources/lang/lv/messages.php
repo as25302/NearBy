@@ -29,4 +29,6 @@ return [
     'your_review' => 'Jūsu Atsuksme',
     'rating' => 'Vērtējums',
     'comment' => 'Komentārs',
+    'success' => 'Sekmīgi',
+    'error' => 'Kļūda',
 ];
