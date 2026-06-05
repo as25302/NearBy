@@ -31,6 +31,16 @@
         nav a:hover {
             text-decoration: underline;
         }
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        .nav-right select {
+            padding: 0.5rem;
+            border-radius: 4px;
+            border: none;
+        }
         .container {
             max-width: 1000px;
             margin: 2rem auto;
@@ -121,17 +131,28 @@
         <div>
             <h1>NearBy</h1>
         </div>
-        <div>
+        <div class="nav-right">
             @auth
-                <span>Welcome, {{ auth()->user()->name }}</span>
-                <a href="{{ route('bookings.index') }}">My Bookings</a>
-                <a href="/logout" onclick="event.preventDefault(); document.getElementById('logout-form').submit();">Logout</a>
+                <span>{{ __('messages.welcome') }}, {{ auth()->user()->name }}</span>
+                <a href="{{ route('bookings.index') }}">{{ __('messages.my_bookings') }}</a>
+                
+                <select onchange="window.location.href='?lang=' + this.value" style="padding: 0.5rem;">
+                    <option value="en" @if(app()->getLocale() === 'en') selected @endif>English</option>
+                    <option value="lv" @if(app()->getLocale() === 'lv') selected @endif>Latviski</option>
+                </select>
+                
+                <a href="/logout" onclick="event.preventDefault(); document.getElementById('logout-form').submit();">{{ __('messages.logout') }}</a>
                 <form id="logout-form" action="/logout" method="POST" style="display: none;">
                     @csrf
                 </form>
             @else
-                <a href="/login">Login</a>
-                <a href="/register">Register</a>
+                <a href="/login">{{ __('messages.login') }}</a>
+                <a href="/register">{{ __('messages.register') }}</a>
+                
+                <select onchange="window.location.href='?lang=' + this.value" style="padding: 0.5rem;">
+                    <option value="en" @if(app()->getLocale() === 'en') selected @endif>English</option>
+                    <option value="lv" @if(app()->getLocale() === 'lv') selected @endif>Latviski</option>
+                </select>
             @endauth
         </div>
     </nav>

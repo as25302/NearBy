@@ -1,37 +1,58 @@
 @extends('layouts.app')
 
-@section('title', 'Booking Details')
+@section('title', __('messages.my_bookings'))
 
 @section('content')
-    <h2>Booking Details</h2>
-
-    <div style="background: white; padding: 2rem; border-radius: 4px; margin-top: 1rem;">
-        <p><strong>Service:</strong> {{ $booking->service->name }}</p>
-        <p><strong>Provider:</strong> {{ $booking->serviceProvider->name }}</p>
-        <p><strong>Business:</strong> {{ $booking->serviceProvider->business->name }}</p>
-        <p><strong>Date & Time:</strong> {{ $booking->booking_date->format('Y-m-d H:i') }}</p>
-        <p><strong>Duration:</strong> {{ $booking->service->duration_minutes }} minutes</p>
-        <p><strong>Price:</strong> €{{ $booking->service->price }}</p>
-        <p><strong>Status:</strong> <span style="padding: 0.5rem; background: 
-            @if($booking->status === 'completed') #d4edda
-            @elseif($booking->status === 'pending') #fff3cd
-            @elseif($booking->status === 'cancelled') #f8d7da
-            @else #e7f3ff
-            @endif
-        ">{{ ucfirst($booking->status) }}</span></p>
-
-        @if($booking->status === 'completed' && !$booking->review)
-            <a href="{{ route('reviews.create', $booking) }}" class="btn" style="margin-top: 1rem;">Leave Review</a>
-        @endif
-
-        @if($booking->review)
-            <div style="margin-top: 2rem; background: #f9f9f9; padding: 1rem; border-radius: 4px;">
-                <h3>Your Review</h3>
-                <p><strong>Rating:</strong> {{ $booking->review->rating }}/5 ⭐</p>
-                <p><strong>Comment:</strong> {{ $booking->review->comment }}</p>
-            </div>
-        @endif
+    <div style="display: flex; justify-content: space-between; align-items: center;">
+        <h2>{{ __('messages.my_bookings') }}</h2>
+        <a href="{{ route('bookings.create') }}" class="btn">{{ __('messages.new_booking') }}</a>
     </div>
 
-    <a href="{{ route('bookings.index') }}" class="btn" style="margin-top: 1rem;">Back to Bookings</a>
+    @if($bookings->isEmpty())
+        <p style="margin-top: 1rem;">{{ __('messages.no_bookings') }} <a href="{{ route('bookings.create') }}">{{ __('messages.create_one') }}</a></p>
+    @else
+        <table>
+            <thead>
+                <tr>
+                    <th>{{ __('messages.service') }}</th>
+                    <th>{{ __('messages.provider') }}</th>
+                    <th>{{ __('messages.date_time') }}</th>
+                    <th>{{ __('messages.price') }}</th>
+                    <th>{{ __('messages.status') }}</th>
+                    <th>{{ __('messages.actions') }}</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach($bookings as $booking)
+                    <tr>
+                        <td>{{ $booking->service->name }}</td>
+                        <td>{{ $booking->serviceProvider->name }}</td>
+                        <td>{{ $booking->booking_date->format('Y-m-d H:i') }}</td>
+                        <td>€{{ $booking->service->price }}</td>
+                        <td>
+                            <span style="padding: 0.25rem 0.5rem; border-radius: 4px; background: 
+                                @if($booking->status === 'completed') #d4edda
+                                @elseif($booking->status === 'pending') #fff3cd
+                                @elseif($booking->status === 'cancelled') #f8d7da
+                                @else #e7f3ff
+                                @endif
+                            ">
+                                {{ ucfirst($booking->status) }}
+                            </span>
+                        </td>
+                        <td>
+                            <a href="{{ route('bookings.show', $booking) }}" class="btn" style="font-size: 0.9rem;">{{ __('messages.view') }}</a>
+                            @if($booking->status !== 'cancelled')
+                                <form action="{{ route('bookings.destroy', $booking) }}" method="POST" style="display: inline;">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button type="submit" class="btn btn-danger" style="font-size: 0.9rem;" onclick="return confirm('{{ __('messages.cancel') }}?')">{{ __('messages.cancel') }}</button>
+                                </form>
+                            @endif
+                        </td>
+                    </tr>
+                @endforeach
+            </tbody>
+        </table>
+    @endif
 @endsection

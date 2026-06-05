@@ -1,19 +1,19 @@
 @extends('layouts.app')
 
-@section('title', 'New Booking')
+@section('title', __('messages.book_service'))
 
 @section('content')
-    <h2>Book a Service</h2>
+    <h2>{{ __('messages.book_service') }}</h2>
 
     <form action="{{ route('bookings.store') }}" method="POST">
         @csrf
 
-        <label for="service_id">Select Service</label>
+        <label for="service_id">{{ __('messages.select_service') }}</label>
         <select name="service_id" id="service_id" required>
-            <option value="">-- Choose a service --</option>
+            <option value="">-- {{ __('messages.select_service') }} --</option>
             @foreach($services as $service)
                 <option value="{{ $service->id }}">
-                    {{ $service->name }} - €{{ $service->price }} ({{ $service->duration_minutes }} min)
+                    {{ $service->name }} - €{{ $service->price }} ({{ $service->duration_minutes }} {{ __('messages.minutes') }})
                 </option>
             @endforeach
         </select>
@@ -21,9 +21,9 @@
             <span style="color: red;">{{ $message }}</span>
         @enderror
 
-        <label for="service_provider_id">Select Provider</label>
+        <label for="service_provider_id">{{ __('messages.select_provider') }}</label>
         <select name="service_provider_id" id="service_provider_id" required>
-            <option value="">-- Choose a provider --</option>
+            <option value="">-- {{ __('messages.select_provider') }} --</option>
             @foreach($providers as $provider)
                 <option value="{{ $provider->id }}">
                     {{ $provider->name }} ({{ $provider->business->name }})
@@ -34,12 +34,12 @@
             <span style="color: red;">{{ $message }}</span>
         @enderror
 
-        <label for="booking_date">Date & Time</label>
+        <label for="booking_date">{{ __('messages.date_time') }}</label>
         <input type="datetime-local" name="booking_date" id="booking_date" required>
         @error('booking_date')
             <span style="color: red;">{{ $message }}</span>
         @enderror
 
-        <button type="submit">Create Booking</button>
+        <button type="submit">{{ __('messages.create_booking') }}</button>
     </form>
 @endsection

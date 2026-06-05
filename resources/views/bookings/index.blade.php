@@ -1,25 +1,25 @@
 @extends('layouts.app')
 
-@section('title', 'My Bookings')
+@section('title', __('messages.my_bookings'))
 
 @section('content')
     <div style="display: flex; justify-content: space-between; align-items: center;">
-        <h2>My Bookings</h2>
-        <a href="{{ route('bookings.create') }}" class="btn">New Booking</a>
+        <h2>{{ __('messages.my_bookings') }}</h2>
+        <a href="{{ route('bookings.create') }}" class="btn">{{ __('messages.new_booking') }}</a>
     </div>
 
     @if($bookings->isEmpty())
-        <p style="margin-top: 1rem;">No bookings yet. <a href="{{ route('bookings.create') }}">Create one</a></p>
+        <p style="margin-top: 1rem;">{{ __('messages.no_bookings') }} <a href="{{ route('bookings.create') }}">{{ __('messages.create_one') }}</a></p>
     @else
         <table>
             <thead>
                 <tr>
-                    <th>Service</th>
-                    <th>Provider</th>
-                    <th>Date & Time</th>
-                    <th>Price</th>
-                    <th>Status</th>
-                    <th>Actions</th>
+                    <th>{{ __('messages.service') }}</th>
+                    <th>{{ __('messages.provider') }}</th>
+                    <th>{{ __('messages.date_time') }}</th>
+                    <th>{{ __('messages.price') }}</th>
+                    <th>{{ __('messages.status') }}</th>
+                    <th>{{ __('messages.actions') }}</th>
                 </tr>
             </thead>
             <tbody>
@@ -41,12 +41,12 @@
                             </span>
                         </td>
                         <td>
-                            <a href="{{ route('bookings.show', $booking) }}" class="btn" style="font-size: 0.9rem;">View</a>
+                            <a href="{{ route('bookings.show', $booking) }}" class="btn" style="font-size: 0.9rem;">{{ __('messages.view') }}</a>
                             @if($booking->status !== 'cancelled')
                                 <form action="{{ route('bookings.destroy', $booking) }}" method="POST" style="display: inline;">
                                     @csrf
                                     @method('DELETE')
-                                    <button type="submit" class="btn btn-danger" style="font-size: 0.9rem;" onclick="return confirm('Cancel this booking?')">Cancel</button>
+                                    <button type="submit" class="btn btn-danger" style="font-size: 0.9rem;" onclick="return confirm('{{ __('messages.cancel') }}?')">{{ __('messages.cancel') }}</button>
                                 </form>
                             @endif
                         </td>
