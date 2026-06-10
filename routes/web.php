@@ -22,7 +22,8 @@ Route::middleware('auth')->group(function () {
 
 Route::middleware('auth')->group(function () {
     Route::resource('bookings', BookingController::class);
-    Route::resource('reviews', ReviewController::class);
+    Route::get('/bookings/{booking}/reviews/create', [ReviewController::class, 'create'])->name('reviews.create');
+    Route::post('/bookings/{booking}/reviews', [ReviewController::class, 'store'])->name('reviews.store');
     Route::get('/business/dashboard', [BusinessController::class, 'dashboard'])->name('business.dashboard');
     Route::get('/business/create', [BusinessController::class, 'create'])->name('businesses.create');
     Route::post('/business', [BusinessController::class, 'store'])->name('business.store');

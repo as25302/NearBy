@@ -31,4 +31,9 @@ return [
     'comment' => 'Komentārs',
     'success' => 'Sekmīgi',
     'error' => 'Kļūda',
+    'submit_review' => 'Iesniegt Atsauksmi',
+    'stars' => 'Zvaigznes',
+    'optional' => 'Nav obligāti',
+    'review_submitted' => 'Paldies! Jūsu atsuksme ir iesniegta.',
+    'upload_photo' => 'Augšupielādēt Fotogrāfiju',
 ];
