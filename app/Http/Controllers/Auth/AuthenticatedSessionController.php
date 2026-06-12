@@ -28,7 +28,16 @@ class AuthenticatedSessionController extends Controller
 
         $request->session()->regenerate();
 
-        return redirect()->intended(route('dashboard', absolute: false));
+        $user = auth()->user();
+        if ($user->isOwner()) {
+            $destination = route('business.dashboard', absolute: false);
+        } elseif ($user->role === 'provider') {
+            $destination = route('provider.dashboard', absolute: false);
+        } else {
+            $destination = route('bookings.index', absolute: false);
+        }
+
+        return redirect()->intended($destination);
     }
 
     /**

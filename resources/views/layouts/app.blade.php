@@ -251,6 +251,117 @@
         form button:hover {
             background: #2980b9;
         }
+
+        /* Booking cards */
+        .booking-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.25rem;
+        }
+
+        .booking-card {
+            background: white;
+            border-radius: 10px;
+            border: 1px solid #e0e0e0;
+            padding: 1.25rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .booking-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+
+        .booking-service {
+            font-size: 16px;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        .booking-provider {
+            font-size: 13px;
+            color: #7f8c8d;
+            margin-top: 0.25rem;
+        }
+
+        .booking-details {
+            background: #f8f9fa;
+            border-radius: 6px;
+            padding: 0.75rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+        }
+
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 13px;
+        }
+
+        .detail-label {
+            color: #7f8c8d;
+        }
+
+        .detail-value {
+            font-weight: 500;
+            color: #2c3e50;
+        }
+
+        .price {
+            font-weight: 700;
+            color: #3498db;
+            font-size: 15px;
+        }
+
+        .booking-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .booking-actions .btn {
+            flex: 1;
+            justify-content: center;
+            padding: 0.5rem;
+            font-size: 13px;
+        }
+
+        /* Status badges */
+        .status-badge {
+            font-size: 11px;
+            font-weight: 600;
+            padding: 0.25rem 0.6rem;
+            border-radius: 20px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            white-space: nowrap;
+        }
+
+        .status-pending   { background: #fef9e7; color: #f39c12; }
+        .status-confirmed { background: #eaf4fb; color: #2980b9; }
+        .status-completed { background: #eafaf1; color: #27ae60; }
+        .status-cancelled { background: #fdedec; color: #e74c3c; }
+
+        /* Empty state */
+        .empty-state {
+            text-align: center;
+            padding: 4rem 2rem;
+            color: #7f8c8d;
+        }
+
+        .empty-state i {
+            font-size: 48px;
+            display: block;
+            margin-bottom: 1rem;
+        }
+
+        .empty-state p {
+            margin-bottom: 1.5rem;
+            font-size: 16px;
+        }
     </style>
 </head>
 <body>
@@ -262,10 +373,12 @@
             @auth
                 <span style="font-size: 14px; color: #7f8c8d;">{{ auth()->user()->name }}</span>
                 
-                <a href="{{ route('bookings.index') }}">My Bookings</a>
-                
+                <a href="{{ route('bookings.index') }}">{{ __('messages.my_bookings') }}</a>
+
                 @if(auth()->user()->role === 'owner')
-                    <a href="{{ route('business.dashboard') }}">Dashboard</a>
+                    <a href="{{ route('business.dashboard') }}">{{ __('messages.dashboard') }}</a>
+                @elseif(auth()->user()->role === 'provider')
+                    <a href="{{ route('provider.dashboard') }}">{{ __('messages.my_schedule') }}</a>
                 @endif
                 
                 <select onchange="window.location.href='?lang=' + this.value">
@@ -273,13 +386,13 @@
                     <option value="lv" @if(app()->getLocale() === 'lv') selected @endif>Latviski</option>
                 </select>
                 
-                <a href="/logout" onclick="event.preventDefault(); document.getElementById('logout-form').submit();">Logout</a>
+                <a href="/logout" onclick="event.preventDefault(); document.getElementById('logout-form').submit();">{{ __('messages.logout') }}</a>
                 <form id="logout-form" action="/logout" method="POST" style="display: none;">
                     @csrf
                 </form>
             @else
-                <a href="/login">Login</a>
-                <a href="/register">Register</a>
+                <a href="/login">{{ __('messages.login') }}</a>
+                <a href="/register">{{ __('messages.register') }}</a>
                 
                 <select onchange="window.location.href='?lang=' + this.value">
                     <option value="en" @if(app()->getLocale() === 'en') selected @endif>English</option>

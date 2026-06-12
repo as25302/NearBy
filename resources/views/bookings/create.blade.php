@@ -26,7 +26,7 @@
             <option value="">-- {{ __('messages.select_provider') }} --</option>
             @foreach($providers as $provider)
                 <option value="{{ $provider->id }}">
-                    {{ $provider->name }} ({{ $provider->business->name }})
+                    {{ $provider->name }}{{ $provider->business ? ' (' . $provider->business->name . ')' : '' }}
                 </option>
             @endforeach
         </select>

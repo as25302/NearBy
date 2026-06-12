@@ -46,6 +46,10 @@ class RegisteredUserController extends Controller
 
         Auth::login($user);
 
-        return redirect(route('dashboard', absolute: false));
+        $destination = $user->isOwner()
+            ? route('business.dashboard', absolute: false)
+            : route('bookings.index', absolute: false);
+
+        return redirect($destination);
     }
 }

@@ -4,10 +4,11 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Booking extends Model
 {
-    use HasFactory;
+    use HasFactory, SoftDeletes;
 
     protected $fillable = [
         'client_id',
@@ -17,21 +18,27 @@ class Booking extends Model
         'status',
     ];
 
-    // 1. Link booking back to the Client (User)
+    protected $casts = [
+        'booking_date' => 'datetime',
+    ];
+
     public function client()
     {
         return $this->belongsTo(User::class, 'client_id');
     }
 
-    // 2. Link booking to the Service selected
     public function service()
     {
         return $this->belongsTo(Service::class);
     }
 
-    // 3. Link booking to the Staff Specialist selected
-    public function provider()
+    public function serviceProvider()
     {
         return $this->belongsTo(ServiceProvider::class, 'service_provider_id');
+    }
+
+    public function review()
+    {
+        return $this->hasOne(Review::class);
     }
 }

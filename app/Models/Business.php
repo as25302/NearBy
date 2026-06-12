@@ -4,10 +4,11 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Business extends Model
 {
-    use HasFactory;
+    use HasFactory, SoftDeletes;
 
     protected $fillable = [
         'user_id',
@@ -16,6 +17,7 @@ class Business extends Model
         'city',
         'address',
         'phone',
+        'description',
     ];
 
     public function user()
@@ -26,5 +28,10 @@ class Business extends Model
     public function services()
     {
         return $this->hasMany(Service::class);
+    }
+
+    public function serviceProviders()
+    {
+        return $this->hasMany(ServiceProvider::class);
     }
 }

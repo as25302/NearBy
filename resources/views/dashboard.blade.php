@@ -1,54 +1,55 @@
-<x-app-layout>
-    <x-slot name="header">
-        <h2 class="font-semibold text-xl text-gray-800 dark:text-gray-200 leading-tight">
-            {{ __('Business Dashboard') }}
-        </h2>
-    </x-slot>
+@extends('layouts.app')
 
-    <div class="py-12">
-        <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
-            
-            {{-- Stats Cards --}}
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
-                <div class="bg-white dark:bg-gray-800 overflow-hidden shadow-sm sm:rounded-lg p-6">
-                    <h3 class="text-gray-500 dark:text-gray-400 text-sm font-medium">Total Revenue</h3>
-                    <p class="text-2xl font-bold text-gray-900 dark:text-gray-100">${{ number_format($totalRevenue, 2) }}</p>
-                </div>
-                <div class="bg-white dark:bg-gray-800 overflow-hidden shadow-sm sm:rounded-lg p-6">
-                    <h3 class="text-gray-500 dark:text-gray-400 text-sm font-medium">Business Name</h3>
-                    <p class="text-2xl font-bold text-gray-900 dark:text-gray-100">{{ $business->name }}</p>
-                </div>
-                <div class="bg-white dark:bg-gray-800 overflow-hidden shadow-sm sm:rounded-lg p-6">
-                    <h3 class="text-gray-500 dark:text-gray-400 text-sm font-medium">Total Bookings</h3>
-                    <p class="text-2xl font-bold text-gray-900 dark:text-gray-100">{{ $bookings->count() }}</p>
-                </div>
-            </div>
+@section('title', __('messages.dashboard'))
 
-            {{-- Bookings List --}}
-            <div class="bg-white dark:bg-gray-800 overflow-hidden shadow-sm sm:rounded-lg p-6">
-                <h3 class="text-lg font-semibold mb-4 text-gray-800 dark:text-gray-200">Recent Appointments</h3>
-                
-                @forelse ($bookings as $booking)
-                    <div class="border-b border-gray-200 dark:border-gray-700 py-4 last:border-0">
-                        <h4 class="font-medium text-gray-900 dark:text-gray-100">
-                            {{ $booking->service->name }}
-                        </h4>
-                        <p class="text-gray-600 dark:text-gray-400 text-sm">
-                            Price: ${{ number_format($booking->service->price, 2) }}
-                        </p>
-                        <p class="text-gray-500 dark:text-gray-400 text-sm mt-1">
-                            Scheduled for: {{ \Carbon\Carbon::parse($booking->booking_date)->format('M d, Y - H:i') }}
-                        </p>
-                        <span class="inline-block px-2 py-0.5 text-xs font-semibold rounded mt-2 
-                            {{ $booking->status === 'confirmed' ? 'bg-green-100 text-green-800' : 'bg-yellow-100 text-yellow-800' }}">
-                            {{ ucfirst($booking->status) }}
-                        </span>
-                    </div>
-                @empty
-                    <p class="text-gray-500 dark:text-gray-400">No scheduled bookings yet.</p>
-                @endforelse
-            </div>
-            
+@section('content')
+    <div class="page-header">
+        <h2>{{ $business->name }}</h2>
+        <a href="{{ route('services.index') }}" class="btn">
+            <i class="ti ti-tools"></i> Manage Services
+        </a>
+    </div>
+
+    <div class="stats">
+        <div class="stat-box">
+            <div class="stat-label">{{ __('messages.category') }}</div>
+            <div class="stat-value" style="font-size: 20px;">{{ $business->category }}</div>
+        </div>
+        <div class="stat-box">
+            <div class="stat-label">{{ __('messages.total_bookings') }}</div>
+            <div class="stat-value">{{ $bookings->count() }}</div>
+        </div>
+        <div class="stat-box">
+            <div class="stat-label">{{ __('messages.total_revenue') }}</div>
+            <div class="stat-value">€{{ number_format($totalRevenue, 2) }}</div>
         </div>
     </div>
-</x-app-layout>
+
+    <div class="card">
+        <h3>{{ __('messages.recent_appointments') }}</h3>
+        @if($bookings->isEmpty())
+            <p style="color: #7f8c8d;">{{ __('messages.no_appointments') }}</p>
+        @else
+            <table>
+                <thead>
+                    <tr>
+                        <th>{{ __('messages.client') }}</th>
+                        <th>{{ __('messages.service') }}</th>
+                        <th>{{ __('messages.date_time') }}</th>
+                        <th>{{ __('messages.status') }}</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach($bookings as $booking)
+                        <tr>
+                            <td>{{ $booking->client->name ?? 'N/A' }}</td>
+                            <td>{{ $booking->service->name ?? 'N/A' }}</td>
+                            <td>{{ $booking->booking_date->format('M d, Y H:i') }}</td>
+                            <td>{{ ucfirst($booking->status) }}</td>
+                        </tr>
+                    @endforeach
+                </tbody>
+            </table>
+        @endif
+    </div>
+@endsection
