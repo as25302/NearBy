@@ -2,66 +2,60 @@
 
 namespace App\Models;
 
-// use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
 class User extends Authenticatable
 {
-    /** @use HasFactory<\Database\Factories\UserFactory> */
     use HasFactory, Notifiable;
 
-    /**
-     * The attributes that are mass assignable.
-     *
-     * @var list<string>
-     */
     protected $fillable = [
         'name',
         'email',
         'password',
+        'role', // 'client' or 'owner'
     ];
 
-    /**
-     * The attributes that should be hidden for serialization.
-     *
-     * @var list<string>
-     */
     protected $hidden = [
         'password',
         'remember_token',
     ];
 
+    protected $casts = [
+        'email_verified_at' => 'datetime',
+        'password' => 'hashed',
+    ];
+
     /**
-     * Get the attributes that should be cast.
-     *
-     * @return array<string, string>
+     * Helper check: Is this user a Business Owner?
      */
-    protected function casts(): array
+    public function isOwner(): bool
     {
-        return [
-            'email_verified_at' => 'datetime',
-            'password' => 'hashed',
-        ];
-        }
-        public function business()
-{
-    return $this->hasOne(Business::class);
-}
+        return $this->role === 'owner';
+    }
 
-public function serviceProvider()
-{
-    return $this->hasOne(ServiceProvider::class);
-}
+    /**
+     * Helper check: Is this user a Client?
+     */
+    public function isClient(): bool
+    {
+        return $this->role === 'client';
+    }
 
-public function bookings()
-{
-    return $this->hasMany(Booking::class, 'client_id');
-}
+    /**
+     * Relationship: A user can own one business profile (for owners)
+     */
+    public function business()
+    {
+        return $this->hasOne(Business::class);
+    }
 
-public function reviews()
-{
-    return $this->hasMany(Review::class, 'client_id');
-}
+    /**
+     * Relationship: A user can make many bookings (for clients)
+     */
+    public function bookings()
+    {
+        return $this->hasMany(Booking::class, 'client_id');
+    }
 }

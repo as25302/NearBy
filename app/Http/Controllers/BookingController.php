@@ -43,11 +43,13 @@ class BookingController extends Controller
 
     public function show(Booking $booking)
     {
+        abort_if($booking->client_id !== auth()->id(), 403);
         return view('bookings.show', compact('booking'));
     }
 
     public function destroy(Booking $booking)
     {
+        abort_if($booking->client_id !== auth()->id(), 403);
         $booking->update(['status' => 'cancelled']);
         return redirect()->route('bookings.index')->with('success', 'Booking cancelled');
     }

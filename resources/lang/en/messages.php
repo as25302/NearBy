@@ -34,6 +34,6 @@ return [
     'submit_review' => 'Submit Review',
     'stars' => 'Stars',
     'optional' => 'Optional',
-    'review_submitted' => 'Thank you! Your review has been submitted.'
-    'upload_photo' => 'Upload Photo',
-];
+    'review_submitted' => 'Thank you! Your review has been submitted.' ,
+    'upload_photo' => 'Upload Photo' ,
+    ];

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Business;
+use App\Models\Booking;
 use Illuminate\Http\Request;
 
 class BusinessController extends Controller
@@ -10,15 +11,26 @@ class BusinessController extends Controller
     public function dashboard()
     {
         $business = Business::where('user_id', auth()->id())->first();
-        
+
         if (!$business) {
             return redirect()->route('businesses.create');
         }
 
-        $bookings = $business->services()->with('bookings')->get();
-        $totalRevenue = $business->services()->sum('price');
+        $bookings = Booking::whereHas('service', function ($query) use ($business) {
+                $query->where('business_id', $business->id);
+            })
+            ->with(['client', 'service'])
+            ->latest('booking_date')
+            ->get();
 
-        return view('business.dashboard', compact('business', 'bookings', 'totalRevenue'));
+        $totalRevenue = Booking::whereHas('service', function ($query) use ($business) {
+                $query->where('business_id', $business->id);
+            })
+            ->where('bookings.status', 'completed')
+            ->join('services', 'bookings.service_id', '=', 'services.id')
+            ->sum('services.price');
+
+        return view('dashboard', compact('business', 'bookings', 'totalRevenue'));
     }
 
     public function create()

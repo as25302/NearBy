@@ -22,6 +22,11 @@ class ServiceProviderController extends Controller
             'phone' => 'required|string',
         ]);
 
+        abort_if(
+            !Business::where('id', $validated['business_id'])->where('user_id', auth()->id())->exists(),
+            403
+        );
+
         ServiceProvider::create($validated);
 
         return redirect()->route('business.dashboard')->with('success', 'Staff added!');

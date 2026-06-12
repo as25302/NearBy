@@ -26,29 +26,27 @@
                 </label>
 
                 <div style="display: flex; justify-content: space-around; margin-bottom: 2.5rem; gap: 0.75rem;">
-                    @for($i = 1; $i <= 5; $i++)
-                        <label style="cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 0.75rem; flex: 1;">
-                            <input type="radio" name="rating" value="{{ $i }}" required 
-                                   style="width: 0; height: 0; opacity: 0; cursor: pointer;">
-                            <span style="font-size: 40px; transition: transform 0.2s; display: block;"
-                                  id="emoji-{{ $i }}">
-                                @if($i == 1)
-                                    😞
-                                @elseif($i == 2)
-                                    😕
-                                @elseif($i == 3)
-                                    😐
-                                @elseif($i == 4)
-                                    🙂
-                                @else
-                                    😍
-                                @endif
-                            </span>
-                            <span style="font-size: 12px; color: #999; font-weight: 500;">{{ $i }}</span>
-                        </label>
-                    @endfor
-                </div>
-
+    @for($i = 1; $i <= 5; $i++)
+        <label style="cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 0.75rem; flex: 1;">
+            <input type="radio" name="rating" value="{{ $i }}" required style="cursor: pointer; margin-bottom: 0.5rem;">
+            <span style="font-size: 40px; transition: transform 0.2s; display: block; cursor: pointer;"
+                  onclick="document.querySelector('input[value=\'{{ $i }}\']').checked = true;">
+                @if($i == 1)
+                    😞
+                @elseif($i == 2)
+                    😕
+                @elseif($i == 3)
+                    😐
+                @elseif($i == 4)
+                    🙂
+                @else
+                    😍
+                @endif
+            </span>
+            <span style="font-size: 12px; color: #999; font-weight: 500;">{{ $i }}</span>
+        </label>
+    @endfor
+</div>
                 <label style="display: block; margin-bottom: 0.75rem; font-weight: 600; color: #333; font-size: 16px;">
                     {{ __('messages.comment') }}
                     <span style="font-weight: 400; color: #999; font-size: 13px;">({{ __('messages.optional') }})</span>

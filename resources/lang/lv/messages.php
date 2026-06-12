@@ -35,5 +35,5 @@ return [
     'stars' => 'Zvaigznes',
     'optional' => 'Nav obligāti',
     'review_submitted' => 'Paldies! Jūsu atsuksme ir iesniegta.',
-    'upload_photo' => 'Augšupielādēt Fotogrāfiju',
-];
+    'upload_photo' => 'Augšupielādēt Fotogrāfiju' ,
+    ];

@@ -2,20 +2,25 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class Business extends Model
 {
-    protected $fillable = ['user_id', 'name', 'category', 'city', 'address', 'phone', 'description'];
+    use HasFactory;
 
-    public function owner()
-    {
-        return $this->belongsTo(User::class, 'user_id');
-    }
+    protected $fillable = [
+        'user_id',
+        'name',
+        'category',
+        'city',
+        'address',
+        'phone',
+    ];
 
-    public function serviceProviders()
+    public function user()
     {
-        return $this->hasMany(ServiceProvider::class);
+        return $this->belongsTo(User::class);
     }
 
     public function services()

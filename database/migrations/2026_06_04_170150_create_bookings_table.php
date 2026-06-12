@@ -10,16 +10,12 @@ return new class extends Migration
     {
         Schema::create('bookings', function (Blueprint $table) {
             $table->id();
-            $table->unsignedBigInteger('client_id');
-            $table->unsignedBigInteger('service_provider_id');
-            $table->unsignedBigInteger('service_id');
+            $table->foreignId('client_id')->constrained('users')->onDelete('cascade');
+            $table->foreignId('service_provider_id')->constrained('service_providers')->onDelete('cascade');
+            $table->foreignId('service_id')->constrained('services')->onDelete('cascade');
             $table->dateTime('booking_date');
             $table->enum('status', ['pending', 'confirmed', 'completed', 'cancelled'])->default('pending');
             $table->timestamps();
-            
-            $table->foreign('client_id')->references('id')->on('users')->onDelete('cascade');
-            $table->foreign('service_provider_id')->references('id')->on('service_providers')->onDelete('cascade');
-            $table->foreign('service_id')->references('id')->on('services')->onDelete('cascade');
         });
     }
 
